@@ -3,27 +3,31 @@ n#!/bin/bash
 if [ $# -lt 1 ]; then
     echo "Usage: $0 -p <parameter_file>
 
-Use VCFtools and PLINK 1.9 to generate some basic input files for GONE2
-This step often requires trial-and-error with subsetting chromosomes/samples/snps and various filtering of missing data and MAF. Customize as needed
-You may consider looking into the following filtering steps if gone throws issues about missing data or memory requirements
-    VCFTOOLS: --max-missing
-    PLINK: --thin-count / --maf
+Generate some basic input files for GONE2
+Not-one-size-fits all. The filtering performed in this script is pretty strict. Edit as needed.
+
+Assumes you are not using a recombination map (Need external reference map to build it. The basic PLINK coversion is not enough)
 
 Required argument:
   -p  Path to the main parameter file (e.g., params_base.sh in the GitHub repository).
   -v  Path to raw VCF file
   -s  Path to file containing scaffold subset to include
-  -o  Output name to assign to files"
+  -o  Output name to assign to files
+Optioal argument:
+  -m  Minor Allele Frequency threshold. This should ideally match your MAF used later in analysis"
     exit 1
 fi
 
+MAF=0.05
+
 # Parse command-line arguments
-while getopts p:v:s:o: option; do
+while getopts p:v:s:o:m: option; do
     case "${option}" in
         p) PARAMS=${OPTARG};;
         v) VCF=${OPTARG};;
         s) SCAFFOLD_LIST=${OPTARG};;
         o) OUTNAME=${OPTARG};;
+        m) MAF=${OPTARG};;
         *) echo "Invalid option: -${OPTARG}" >&2; exit 1;;
     esac
 done
@@ -50,10 +54,14 @@ else
   echo "Directory for gone2 input for ${OUTNAME} already exists. Moving on..."
 fi
 
-# Create a filtered VCF to only include a specific subset of chromosomes
-vcftools $CHR_SUBSET --vcf $VCF --recode --recode-INFO-all --out ${RESULT_DIR}/${OUTNAME}
-mv ${RESULT_DIR}/${OUTNAME}.recode.vcf ${RESULT_DIR}/${OUTNAME}.vcf 
+# Create a chr-filtered VCF to only include a specific subset of chromosomes
+vcftools $CHR_SUBSET --vcf $VCF --recode --recode-INFO-all --out ${RESULT_DIR}/${OUTNAME}.chr_subset
+
+# Apply strict data filters. No missing data, only biallelic, polymorphic sites. User-inputted MAF threshold
+bcftools view -m2 -M2 -g ^miss -q ${MAF}:minor -o ${RESULT_DIR}/${OUTNAME}.chr_subset.filtered.vcf ${RESULT_DIR}/${OUTNAME}.chr_subset.recode.vcf
+
+echo DONE
 
 # Convert VCF to plink formats
-plink --vcf ${RESULT_DIR}/${OUTNAME}.vcf --allow-extra-chr --recode --out ${RESULT_DIR}/${POPNAME}
+# plink --vcf ${RESULT_DIR}/${OUTNAME}.vcf --allow-extra-chr --recode --out ${RESULT_DIR}/${POPNAME}
 # NOTE: PLINK .map file will not generate with required cM distances for GONE2 analysis.

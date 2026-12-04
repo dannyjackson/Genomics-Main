@@ -4,25 +4,27 @@
 Estimating Recent Effective Population Size (Ne) over time in GONE2 should follow the outline below.
 
 ## Script Requirements
-- Run `gone_setup.sh` prior to performing any input generation or analyses. NOTE: Some GONE2 scripts may require executable permissions to run. `chmod +x file_name`
+- Run `gone_setup.sh`. NOTE: Some GONE2 scripts may require executable permissions to run. `chmod +x file_name`
 - Depending on sample size, you may need to boost the memory limit/max loci allowed by GONE2. See the developer docs and `gone_setup.sh` for examples.
 
 ===========================================
-# Step-By-Step Pipeline
+# Pipeline
 
 **Generating Input Files**
 
-Run `gone_1_input_generation.sh` to generate a chromosome-subsetted VCF file and plink .ped counterpart. Chromosome subsetting is almost always required since GONE2 only works on scaffolds at least 20cM in length. This is a basic script that does no additional filtering for missing data, MAF, or snp subsetting (all of which may be required for your data. Customize as needed.)
+Run `gone_1_input_generation.sh` or similar VCF filtering. 
 
-The .map file generated in this step will not contain info on genetic distances (cM) per SNP. If you do not have a suitable reference linkage map to manually interpolate cM values for your SNPs, then this map is useless and you'll need to use a constant recombination rate in GONE2 analysis.
+GONE2 requires chromosomes larger than 20cM, so subsetting is almost always required. Also filtering for no missing data, only biallelic polymorphic sites, and user-specified minor allele frequency threshold (GONE2 defaults to 0.05).
+
+There is a basic example of using PLINK to generate a .map file. This step will not contain info on genetic distances (cM) per SNP (required by GONE2). If you have a suitable reference recombination map for your organism, you can consider using it in later analysis
 
 **Running GONE2**
 
-Once you've generated your input files, you can run GONE using `gone_2_analysis.sh`. This script can accept either your .vcf or .ped file inputs depending on type of genotype data you specify.
+Run GONE2 using `gone_2_analysis.sh`. Requires a parameter file (see example: `params_gone.sh`). 
 
 **Plotting Outputs**
 
-Ne estimates are stored under the filename `outname_GONE2_Ne` file, a tab-delimited file denoting the mean estimates of population size for each generation. You can use `gone_3_plot.r` for a basic example of how to plot this output.
+Ne estimates are stored under the filename `outname_GONE2_Ne` file, a tab-delimited file denoting the mean estimates of population size for each generation. You can use `gone_3_plot.r` for a basic example of how to plot a demography comparison between two populations.
 
 Additional run stats are stored in `popname_GONE2_STATS`.
 

@@ -7,5 +7,4 @@ NUMIND=XX
 OUTNAME=output
 REC_RATE=NONE # Set this to NONE to use recombination map (map file must be in input directory)
 NUM_SNPS=2000000
-SEED=1762
 THREADS=12
