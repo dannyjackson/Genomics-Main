@@ -96,8 +96,8 @@ echo "Converting mask format..."
 date
 
 # Convert mask format
-INPUT_MASK="${OUTDIR}/datafiles/snpable/${prefix}_mask.150.50.fa"
-OUTPUT_MASK="${OUTDIR}/datafiles/snpable/${prefix}_revised_mask.150.50.fa"
+INPUT_MASK="${OUTDIR}/datafiles/snpable/${prefix}_mask.${k}.50.fa"
+OUTPUT_MASK="${OUTDIR}/datafiles/snpable/${prefix}_revised_mask.${k}.50.fa"
 OUTPREFIX="${OUTDIR}/datafiles/snpable/${prefix}_revised"
 
 if [ ! -f "${INPUT_MASK}" ]; then

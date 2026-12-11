@@ -51,7 +51,8 @@ for SCAFFOLD in `cat ${OUTDIR}/referencelists/SCAFFOLDS.txt`
         echo "Genome Mask: ${MASK_GENOME}"
 
         for ind in $(cat ${INDFILE})
-                do INDMASK=`ls ${OUTDIR}/datafiles/msmc/mask/ind/${ind}.${SCAFFOLD}.bed.gz`
+                do 
+                INDMASK=`ls ${OUTDIR}/datafiles/msmc/mask/ind/${ind}.${SCAFFOLD}.bed.gz`
                 echo "--mask=$INDMASK " >> ${OUTDIR}/datafiles/msmc/mask/ind/${POPNAME}.mask_file.${SCAFFOLD}
                 INDVCF=`ls ${OUTDIR}/datafiles/msmc/vcf/${ind}.${SCAFFOLD}.vcf.gz`
                 echo $INDVCF >> ${OUTDIR}/datafiles/msmc/vcf/${POPNAME}.vcf_file.${SCAFFOLD}
@@ -65,7 +66,7 @@ for SCAFFOLD in `cat ${OUTDIR}/referencelists/SCAFFOLDS.txt`
 
 done
 
-echo "Done with script."
+echo "Done."
 date
 
 ####
