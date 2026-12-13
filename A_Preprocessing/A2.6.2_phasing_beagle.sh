@@ -73,9 +73,11 @@ while read -r SCAFFOLD; do
 
     # Merge
     bcftools merge -Oz -o ${VCF_MERGED} `cat ${OUTDIR}/datafiles/msmc/vcf/${OUTNAME}_${SCAFFOLD}_IND.tmp`
+    bcftools index ${VCF_MERGED}
 
     # Phase
     beagle -Xmx14g gt=${VCF_MERGED} out=${VCF_PHASED}
+    bcftools index ${VCF_PHASED}.vcf.gz
 
     # Unmerge
     for ind in $(cat ${IND_LST})
