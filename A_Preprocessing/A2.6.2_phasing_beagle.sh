@@ -62,8 +62,8 @@ while read -r SCAFFOLD; do
     
     # Get list of IndVCFs to include in merge from sample names
     for ind in $(cat ${IND_LST})
-        INDVCF=${OUTDIR}/datafiles/msmc/vcf/${ind}.${SCAFFOLD}.vcf
-        do 
+        do
+        INDVCF=${OUTDIR}/datafiles/msmc/vcf/${ind}.${SCAFFOLD}.vcf 
         if [[ ! -f "$INDVCF.gz" ]]; then
             bgzip ${INDVCF}
             tabix ${INDVCF}.gz
