@@ -29,6 +29,9 @@ done
 # Ensure all required arguments are provided
 if [[ -z "$PARAMS" || -z "$OUTNAME" || -z "$IND_LST" ]]; then
     echo "Error: Missing required arguments."
+    echo $PARAMS
+    echo $OUTNAME
+    echo $IND_LST
     usage
 fi
 
