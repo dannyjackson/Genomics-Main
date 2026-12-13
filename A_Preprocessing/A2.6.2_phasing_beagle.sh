@@ -63,7 +63,7 @@ while read -r SCAFFOLD; do
     # Get list of IndVCFs to include in merge from sample names
     for ind in $(cat ${IND_LST})
         do 
-        INDVCF=`ls ${OUTDIR}/datafiles/msmc/vcf/${IND}.${SCAFFOLD}.vcf`
+        INDVCF=`ls ${OUTDIR}/datafiles/msmc/vcf/${ind}.${SCAFFOLD}.vcf`
         echo $INDVCF >> ${OUTDIR}/datafiles/msmc/vcf/${OUTNAME}_${SCAFFOLD}_IND.tmp
     done
 
@@ -76,7 +76,7 @@ while read -r SCAFFOLD; do
     # Unmerge
     for ind in $(cat ${IND_LST})
         do 
-        bcftools view -s ${IND} -Oz -o "${OUTDIR}/datafiles/vcf/${IND}.${SCAFFOLD}.phased.vcf.gz" ${VCF_PHASED}
+        bcftools view -s ${IND} -Oz -o "${OUTDIR}/datafiles/vcf/${ind}.${SCAFFOLD}.phased.vcf.gz" ${VCF_PHASED}
     done
 
     rm ${OUTDIR}/datafiles/msmc/vcf/${OUTNAME}_${SCAFFOLD}_IND.tmp
