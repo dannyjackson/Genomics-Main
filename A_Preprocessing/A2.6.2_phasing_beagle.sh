@@ -2,7 +2,7 @@
 
 # Usage message function
 usage() {
-    echo "Usage: $0 -p <parameter_file> -i <individual> -b <bam_directory>"
+    echo "Usage: $0 -p <parameter_file> -i <individual list file> -o <outfile name>"
     echo ""
     echo "This script phases a VCF file using BEAGLE. This is an ALTETNATIVE script to A2.6.2_phasing_whatshap.sh."
     echo "Unlike whatshap phasing that uses the IND-VCFs and MASKs generated in A2.4_individual_mask_vcf.sh, this BEAGLE pipeline will phase just from the VCFs"
@@ -27,7 +27,7 @@ while getopts ":p:i:o" option; do
 done
 
 # Ensure all required arguments are provided
-if [[ -z "$PARAMS" || -z "$CHR" || -z "$IND_LST" ]]; then
+if [[ -z "$PARAMS" || -z "$OUTNAME" || -z "$IND_LST" ]]; then
     echo "Error: Missing required arguments."
     usage
 fi
