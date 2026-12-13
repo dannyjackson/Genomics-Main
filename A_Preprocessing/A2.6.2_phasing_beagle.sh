@@ -64,7 +64,9 @@ while read -r SCAFFOLD; do
     for ind in $(cat ${IND_LST})
         do 
         INDVCF=`ls ${OUTDIR}/datafiles/msmc/vcf/${ind}.${SCAFFOLD}.vcf`
-        echo $INDVCF >> ${OUTDIR}/datafiles/msmc/vcf/${OUTNAME}_${SCAFFOLD}_IND.tmp
+        bgzip ${INDVCF}
+        tabix ${INDVCF}.gz
+        echo $INDVCF.gz >> ${OUTDIR}/datafiles/msmc/vcf/${OUTNAME}_${SCAFFOLD}_IND.tmp
     done
 
     # Merge
