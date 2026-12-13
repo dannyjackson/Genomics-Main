@@ -80,7 +80,7 @@ while read -r SCAFFOLD; do
     # Unmerge
     for ind in $(cat ${IND_LST})
         do 
-        bcftools view -s ${ind} -Oz -o "${OUTDIR}/datafiles/vcf/${ind}.${SCAFFOLD}.phased.vcf.gz" ${VCF_PHASED}.vcf.gz
+        bcftools view -s ${ind} -Oz -o "${OUTDIR}/datafiles/msmc/vcf/${ind}.${SCAFFOLD}.phased.vcf.gz" ${VCF_PHASED}.vcf.gz
     done
 
     rm ${OUTDIR}/datafiles/msmc/vcf/${OUTNAME}_${SCAFFOLD}_IND.tmp
