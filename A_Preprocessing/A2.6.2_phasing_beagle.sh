@@ -4,7 +4,7 @@
 usage() {
     echo "Usage: $0 -p <parameter_file> -i <individual list file> -o <outfile name>"
     echo ""
-    echo "This script phases a VCF file using BEAGLE. This is an ALTETNATIVE script to A2.6.2_phasing_whatshap.sh."
+    echo "This script phases a VCF file using BEAGLE. This is an ALTERNATIVE script to A2.6.2_phasing_whatshap.sh."
     echo "Unlike whatshap phasing that uses the IND-VCFs and MASKs generated in A2.4_individual_mask_vcf.sh, this BEAGLE pipeline will phase just from the VCFs"
     echo "This script will first bcftools merge all INDVCFs by user-defined population and chromosome, then phase for each chromosome. Unmerges phased VCF afterwards"
     echo "It is best run as a Slurm array that calls this script for each population."
@@ -17,7 +17,7 @@ usage() {
 }
 
 # Parse command-line arguments
-while getopts ":p:i:o" option; do
+while getopts ":p:i:o:" option; do
     case "${option}" in
         p) PARAMS=${OPTARG} ;;
         i) IND_LST=${OPTARG} ;;
