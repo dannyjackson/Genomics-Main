@@ -51,9 +51,13 @@ fi
 
 cd "${OUTDIR}/datafiles/snpable" || { echo "Error: Could not change directory to ${OUTDIR}/datafiles/snpable."; exit 1; }
 
-echo "Extracting overlapping ${k}-mer subsequences..."
-${PROGDIR}/seqbility-20091110/splitfa "${REF}" "${k}" | split -l 20000000
-cat x* > "${prefix}_split.${k}"
+if [ ! -f "${prefix}_split.${k}" ]; then 
+    echo "Extracting overlapping ${k}-mer subsequences..."
+    ${PROGDIR}/seqbility-20091110/splitfa "${REF}" "${k}" | split -l 20000000
+    cat x* > "${prefix}_split.${k}"
+else 
+    echo "${prefix}_split.${k} alreadya found in directory, skipping..."
+fi
 
 # Check if REF is indexed before proceeding
 if [ ! -f "${REF}.bwt" ]; then
