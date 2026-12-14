@@ -65,11 +65,11 @@ if [[ "$RUN_MSMC" == true ]]; then
     echo "Submitting slurm array to run MSMC on Bootstraps for ${POP_OR_IND}"
     sbatch --account=mcnew \
         --job-name=bootstrap_msmc_array.${POP_OR_IND} \
-        --partition=windfall \
+        --partition=standard \
         --output=%x_%a.out \
         --nodes=1 \
         --ntasks=${THREADS} \
-        --time=40:00:00 \
+        --time=72:00:00 \
         --array=1-20 \
 
         BOOT="$( sed "${SLURM_ARRAY_TASK_ID}q;d" ${OUTDIR}/datafiles/msmc/bootstraps/boots_file_lsts/${POP_OR_IND}.bs_list.txt )"
