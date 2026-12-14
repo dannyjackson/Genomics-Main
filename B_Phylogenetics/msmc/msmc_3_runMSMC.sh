@@ -10,15 +10,13 @@ if [ $# -lt 1 ]; then
     echo "This script generates input files for MSMC."
     echo "Required Argument:"
     echo "  -p   Path to project msmc parameter file"
-    echo "  -i   Individual or Population Name"
     exit 1
 fi
 
 # Parse command-line arguments
-while getopts ":p:i:" opt; do
+while getopts ":p:" opt; do
     case "${opt}" in
         p) PARAMS=${OPTARG} ;;
-        i) POP_OR_IND=${OPTARG} ;;
         *) echo "Invalid option: -${OPTARG}"
            exit 1 
            ;;
