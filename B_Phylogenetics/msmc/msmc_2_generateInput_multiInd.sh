@@ -52,11 +52,17 @@ for SCAFFOLD in `cat ${OUTDIR}/referencelists/SCAFFOLDS.txt`
 
         for ind in $(cat ${INDFILE})
                 do 
-                INDMASK=`ls ${OUTDIR}/datafiles/msmc/mask/ind/${ind}.${SCAFFOLD}.bed.gz`
+                INDMASK=`ls ${OUTDIR}/datafiles/msmc/mask/ind/ind_mask.${ind}.${SCAFFOLD}.bed.gz`
                 echo "--mask=$INDMASK " >> ${OUTDIR}/datafiles/msmc/mask/ind/${POPNAME}.mask_file.${SCAFFOLD}
-                INDVCF=`ls ${OUTDIR}/datafiles/msmc/vcf/${ind}.${SCAFFOLD}.vcf.gz`
+                INDVCF=`ls ${OUTDIR}/datafiles/msmc/vcf/${ind}.${SCAFFOLD}.phased.vcf.gz`
                 echo $INDVCF >> ${OUTDIR}/datafiles/msmc/vcf/${POPNAME}.vcf_file.${SCAFFOLD}
         done
+
+        echo CONTENTS OF MASK LIST
+        cat ${OUTDIR}/datafiles/msmc/mask/ind/${POPNAME}.mask_file.${SCAFFOLD}
+
+        echo CONTENTS OF VCF LIST
+        cat ${OUTDIR}/datafiles/msmc/vcf/${POPNAME}.vcf_file.${SCAFFOLD}
 
         # Generate MSMC input files:
         echo "Creating MSMC input file WITH individual mask"
