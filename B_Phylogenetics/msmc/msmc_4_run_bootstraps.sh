@@ -6,20 +6,18 @@
 # Check for at least one argument (parameter file path)
 if [ $# -lt 1 ]; then
     echo "Usage: $0 -p <path_to_parameter_file>"
-    echo "This script generates input files for MSMC."
+    echo "This script generates input files for MSMC. Easiest run in a slurm array for multiple bootstraps of the same population"
     echo "Required Argument:"
     echo "  -p   Path to msmc parameter file"
     echo "  -b   Bootstrap being run"
-    echo "  -i   Individual or Population Name"
     exit 1
 fi
 
 # Parse command-line arguments
-while getopts ":p:b:i:" opt; do
+while getopts ":p:b:" opt; do
     case "${opt}" in
         p) PARAMS=${OPTARG} ;;
         b) BOOT=${OPTARG} ;;
-        i) POP_OR_IND=${OPTARG} ;;
         *) echo "Invalid option: -${OPTARG}"
            exit 1 
            ;;
@@ -55,8 +53,8 @@ else
 fi
 
 echo "INDEX: ${INDEX}"
-echo "running msmc2 on bootstraps for ${BOOT}"
+echo "Running msmc2 on bootstraps for ${BOOT}"
 
 msmc2_Linux -t $THREADS -p $P_PAR -i $NUM_OPT -o ${MSMC_OUTPUT} -I `echo $INDEX` $MSMC_BS
     
-echo "done with msmc bootstraps for ${BOOT}"
+echo "Done with msmc bootstraps for ${BOOT}"

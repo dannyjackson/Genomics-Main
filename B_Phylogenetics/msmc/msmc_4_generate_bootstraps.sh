@@ -6,18 +6,21 @@
 # Check for at least one argument (parameter file path)
 if [ $# -lt 1 ]; then
     echo "Usage: $0 -p <path_to_parameter_file>"
-    echo "This script generates input files for MSMC."
+    echo "This script generates input files for MSMC. Easiest run in a slurm array for mulitple populations"
     echo "Required Argument:"
     echo "  -p   Path to msmc parameter file"
-    echo "  -i   Individual or Population Name"
+    echo "Optional Argument:"
+    echo "  -r   Boolean to automatically run MSMC after bootstraps are generated. Defaults to false"
     exit 1
 fi
 
+RUN_MSMC=false
+
 # Parse command-line arguments
-while getopts ":p:i:" opt; do
+while getopts ":p:r" opt; do
     case "${opt}" in
         p) PARAMS=${OPTARG} ;;
-        i) POP_OR_IND=${OPTARG} ;;
+        r) RUN_MSMC=true ;;
         *) echo "Invalid option: -${OPTARG}"
            exit 1 
            ;;
@@ -48,27 +51,27 @@ BS_INPUT=`for s in $(cat ${OUTDIR}/referencelists/SCAFFOLDS.txt); do find ${OUTD
 echo "Bootstrap_Input: ${BS_INPUT}"
 
 #output from the bootstrapping 
-BS_OUTPUT=${OUTDIR}/datafiles/bootstraps/${POP_OR_IND}/${POP_OR_IND}.bootstrap
+BS_OUTPUT=${OUTDIR}/datafiles/msmc/bootstraps/${POP_OR_IND}/${POP_OR_IND}.bootstrap
 echo $BS_OUTPUT
 
 echo "generating bootstraps for ${IND}"
-${PROGDIR}/msmc-tools/multihetsep_bootstrap.py --out_dir_prefix $BS_OUTPUT --files $BS_INPUT
+python3 ${PROGDIR}/msmc-tools/multihetsep_bootstrap.py --out_dir_prefix $BS_OUTPUT --files $BS_INPUT
 
-ls -d *${OUTDIR}/datafiles/bootstraps/${POP_OR_IND}/${POP_OR_IND}.bootstrap_* > ${OUTDIR}/datafiles/bootstraps/boots_file_lsts/${POP_OR_IND}.bs_list.txt
+ls -d *${OUTDIR}/datafiles/msmc/bootstraps/${POP_OR_IND}/${POP_OR_IND}.bootstrap_* > ${OUTDIR}/datafiles/msmc/bootstraps/boots_file_lsts/${POP_OR_IND}.bs_list.txt
 
 echo "Finished generating bootstraps for ${POP_OR_IND}"
 
-# Run MSMC on all Bootstrapped datasets for your given pop/individual by iteratively sending batch jobs with msmc_4_bootstraps.sh
-echo "Submitting slurm array to run MSMC on newly generated Bootstraps for ${POP_OR_IND}"
+if [[ "$RUN_MSMC" == true ]]; then
+    echo "Submitting slurm array to run MSMC on Bootstraps for ${POP_OR_IND}"
+    sbatch --account=mcnew \
+        --job-name=bootstrap_msmc_array.${POP_OR_IND} \
+        --partition=windfall \
+        --output=%x_%a.out \
+        --nodes=1 \
+        --ntasks=${THREADS} \
+        --time=40:00:00 \
+        --array=1-20 \
 
-sbatch --account=mcnew \
-	--job-name=bootsrap_msmc_array.${POP_OR_IND} \
-    --partition=windfall \
-	--output=bootstrap_msmc_${POP_OR_IND}.out \
-	--nodes=1 \
-	--ntasks=${THREADS} \
-	--time=40:00:00 \
-    --array=1-20 \
-
-    BOOT="$( sed "${SLURM_ARRAY_TASK_ID}q;d" ${OUTDIR}/datafiles/bootstraps/boots_file_lsts/${POP_OR_IND}.bs_list.txt )"
-    ${SCRIPTDIR}/Genomics-Main/B_Phylogenetics/msmc/msmc_4_run_bootstraps.sh -p ${PARAMS} -b ${BOOT} -i ${POP_OR_IND}
+        BOOT="$( sed "${SLURM_ARRAY_TASK_ID}q;d" ${OUTDIR}/datafiles/msmc/bootstraps/boots_file_lsts/${POP_OR_IND}.bs_list.txt )"
+        ${SCRIPTDIR}/Genomics-Main/B_Phylogenetics/msmc/msmc_4_run_bootstraps.sh -p ${PARAMS} -b ${BOOT}
+fi
