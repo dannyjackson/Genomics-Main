@@ -29,9 +29,6 @@ done
 # Ensure all required arguments are provided
 if [[ -z "$PARAMS" || -z "$OUTNAME" || -z "$IND_LST" ]]; then
     echo "Error: Missing required arguments."
-    echo $PARAMS
-    echo $OUTNAME
-    echo $IND_LST
     usage
 fi
 
@@ -65,23 +62,26 @@ while read -r SCAFFOLD; do
         do
         INDVCF=${OUTDIR}/datafiles/msmc/vcf/${ind}.${SCAFFOLD}.vcf 
         if [[ ! -f "$INDVCF.gz" ]]; then
-            bgzip ${INDVCF}
+            bgzip ${INDVCF} --keep
             tabix ${INDVCF}.gz
         fi
         echo $INDVCF.gz >> ${OUTDIR}/datafiles/msmc/vcf/${OUTNAME}_${SCAFFOLD}_IND.tmp
     done
 
     # Merge
+    echo "Merging VCF for $SCAFFOLD"
     bcftools merge -Oz -o ${VCF_MERGED} `cat ${OUTDIR}/datafiles/msmc/vcf/${OUTNAME}_${SCAFFOLD}_IND.tmp`
     bcftools index ${VCF_MERGED}
 
     # Phase
+    echo "Phasing merged VCF"
     beagle -Xmx14g gt=${VCF_MERGED} out=${VCF_PHASED}
     bcftools index ${VCF_PHASED}.vcf.gz
 
     # Unmerge
     for ind in $(cat ${IND_LST})
         do 
+        echo "Splitting $SCAFFOLD VCF by $ind"
         bcftools view -s ${ind} -Oz -o "${OUTDIR}/datafiles/msmc/vcf/${ind}.${SCAFFOLD}.phased.vcf.gz" ${VCF_PHASED}.vcf.gz
     done
 
