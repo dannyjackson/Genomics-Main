@@ -106,7 +106,7 @@ date
 # Convert mask format
 INPUT_MASK="${OUTDIR}/datafiles/snpable/${prefix}_mask.${k}.50.fa"
 OUTPUT_MASK="${OUTDIR}/datafiles/snpable/${prefix}_revised_mask.${k}.50.fa"
-OUTPREFIX="${OUTDIR}/datafiles/snpable/${prefix}_revised"
+OUTPREFIX="${OUTDIR}/datafiles/msmc/mask/genom/${prefix}_revised"
 
 if [ ! -f "${INPUT_MASK}" ]; then
     echo "Error: Input mask file '${INPUT_MASK}' not found." >&2
@@ -133,12 +133,12 @@ python2 ${PROGDIR}/msmc-tools/makeMappabilityMask.py ${INPUT_MASK} ${OUTPREFIX}
 
 # This script doesn't output in bgzip, which is needed for some other analysis, so we do that here
 
-for file in ${OUTDIR}/datafiles/snpable/*.mask.bed.gz; do
+for file in ${OUTDIR}/datafiles/msmc/mask/genom/*.mask.bed.gz; do
     echo "uncompressing $file"
     gunzip $file
 done
 
-for file in ${OUTDIR}/datafiles/snpable/*.mask.bed; do
+for file in ${OUTDIR}/datafiles/msmc/mask/genom/*.mask.bed; do
     echo "bgzipping $file"
     bgzip $file
     tabix $file.gz
