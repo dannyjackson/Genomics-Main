@@ -80,7 +80,7 @@ if [ ! -f "${prefix}_mask.${k}.50.fa" ]; then
     echo "MSMC pipeline completed successfully!"
     date
 else
-    echo "${prefix}_mask.${k}.50.fa found in directory, skipping alignment"
+    echo "${prefix}_mask.${k}.50.fa already found in directory, skipping alignment"
 fi
 
 
