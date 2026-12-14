@@ -58,12 +58,6 @@ for SCAFFOLD in `cat ${OUTDIR}/referencelists/SCAFFOLDS.txt`
                 echo $INDVCF >> ${OUTDIR}/datafiles/msmc/vcf/${POPNAME}.vcf_file.${SCAFFOLD}
         done
 
-        echo CONTENTS OF MASK LIST
-        cat ${OUTDIR}/datafiles/msmc/mask/ind/${POPNAME}.mask_file.${SCAFFOLD}
-
-        echo CONTENTS OF VCF LIST
-        cat ${OUTDIR}/datafiles/msmc/vcf/${POPNAME}.vcf_file.${SCAFFOLD}
-
         # Generate MSMC input files:
         echo "Creating MSMC input file WITH individual mask"
         #${MSMCTOOLS}/generate_multihetsep.py --negative_mask=$MASK_REPEATS --mask=$MASK_INDIV $VCF > $MSMC_INPUT # with repeat mask
