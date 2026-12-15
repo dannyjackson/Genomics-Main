@@ -70,9 +70,6 @@ if [[ "$RUN_MSMC" == true ]]; then
         --nodes=1 \
         --ntasks=${THREADS} \
         --time=72:00:00 \
-        --array=1-20 <<EOF
-#!/bin/bash
-BOOT="\$(sed "\${SLURM_ARRAY_TASK_ID}q;d" ${OUTDIR}/datafiles/msmc/bootstraps/boots_file_lsts/${POP_OR_IND}.bs_list.txt )"
-source ${SCRIPTDIR}/Genomics-Main/B_Phylogenetics/msmc/msmc_4_run_bootstraps.sh -p ${PARAMS} -b "\${BOOT}"
-EOF
+        --array=1-20
+        --wrap='BOOT=$(sed "${SLURM_ARRAY_TASK_ID}q;d" ${OUTDIR}/datafiles/msmc/bootstraps/boots_file_lsts/${POP_OR_IND}.bs_list.txt ); ${SCRIPTDIR}/Genomics-Main/B_Phylogenetics/msmc/msmc_4_run_bootstraps.sh -p "'"${PARAMS}"'" -b "${BOOT}"'
 fi
