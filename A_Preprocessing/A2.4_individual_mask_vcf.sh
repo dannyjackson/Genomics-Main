@@ -87,7 +87,7 @@ while read -r s; do
     # Generate VCF and mask file if using samtools
 
     echo "Running samtools for scaffold ${s}..."
-    bcftools mpileup -Ou -r "${s}" --threads "${THREADS}" -f "${REF}" "${BAMFILE}.bam" | \
+    bcftools mpileup -Ou -r "${s}" --threads "${THREADS}" -f "${REF}" -q 20 -Q 20 -C 50 "${BAMFILE}.bam" | \
     bcftools call -c -V indels --threads "${THREADS}" | \
     "${PROGDIR}/msmc-tools/bamCaller.py" "${MEANCOV}" "${MASK_IND}" > "${VCF}"
 
