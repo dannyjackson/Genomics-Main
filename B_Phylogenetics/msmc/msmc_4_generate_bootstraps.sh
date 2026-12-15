@@ -57,7 +57,7 @@ echo $BS_OUTPUT
 echo "generating bootstraps for ${IND}"
 python3 ${PROGDIR}/msmc-tools/multihetsep_bootstrap.py --out_dir_prefix $BS_OUTPUT --files $BS_INPUT
 
-ls -d *${OUTDIR}/datafiles/msmc/bootstraps/${POP_OR_IND}/${POP_OR_IND}.bootstrap_* > ${OUTDIR}/datafiles/msmc/bootstraps/boots_file_lsts/${POP_OR_IND}.bs_list.txt
+ls -d ${OUTDIR}/datafiles/msmc/bootstraps/${POP_OR_IND}/${POP_OR_IND}.bootstrap_* > ${OUTDIR}/datafiles/msmc/bootstraps/boots_file_lsts/${POP_OR_IND}.bs_list.txt
 
 echo "Finished generating bootstraps for ${POP_OR_IND}"
 
