@@ -38,9 +38,13 @@ source "${PARAMS}"
 
 
 # Run MSMC on ONE of your bootstrapped MSMC Inputs for a given pop/individual
-MSMC_BS=$(find ${OUTDIR}/datafiles/bootstraps/${POP_OR_IND}/$BOOT -maxdepth 2 -name "bootstrap_multihetsep*.txt")
+MSMC_BS=$(find $BOOT -maxdepth 2 -name "bootstrap_multihetsep*.txt")
 echo $MSMC_BS
 
+IFS='/'
+read -ra bootstrarr <<< "$BOOT"
+BOOT_BASENAME=$(echo "${bootstrarr[-1]}")
+unset IFS
 MSMC_OUTPUT=${OUTDIR}/analyses/msmc/bootstraps/${POP_OR_IND}/msmc_output.$BOOT
 echo $MSMC_OUTPUT
 
