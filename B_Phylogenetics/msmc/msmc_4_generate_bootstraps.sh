@@ -44,7 +44,6 @@ fi
 BS_INPUT=`for s in $(cat ${OUTDIR}/referencelists/SCAFFOLDS.txt); do find ${OUTDIR}/datafiles/msmc/input/ -maxdepth 1 -name "msmc_input.*${POP_OR_IND}.${s}*.txt"; done`
 
 echo "Bootstrap_Input: ${BS_INPUT}"
-${OUTDIR}/datafiles/msmc/bootstraps/boots_file_lsts/${POP_OR_IND}.bs_list.txt );
 #output from the bootstrapping 
 BS_OUTPUT=${OUTDIR}/datafiles/msmc/bootstraps/${POP_OR_IND}/${POP_OR_IND}.bootstrap
 echo $BS_OUTPUT
